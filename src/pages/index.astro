@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { siInstagram, siLine } from 'simple-icons';
 import logo from '../assets/shirakaba-logo.webp';
 import heroPhoto from '../assets/line_oa_chat_261222_110609.jpg';
@@ -16,6 +16,84 @@ const lineUrl = 'https://page.line.me/707vrhav';
 const instagramUrl = 'https://www.instagram.com/drivein_shirakabacyaya';
 const packWeight = '200g';
 const packPrice = 500;
+const postalCode = '079-0261';
+const addressLocality = '美唄市';
+const addressRegion = '北海道';
+const streetAddress = '茶志内町1030-19';
+const storeName = 'しらかば茶屋';
+const title = `美唄名物とりめしのお取り寄せ・全国発送 | ${storeName}`;
+const description = `北海道美唄の${storeName}から、親子三代で受け継ぐとりめしを全国へ。親鳥と玉ねぎの特製スープで炊き上げたとりめしを、冷凍・冷蔵の真空パック（各${packWeight}・${packPrice}円税込）でお取り寄せいただけます。`;
+const canonical = new URL('/', Astro.site!);
+const imageAlt = '箸ですくった、炊き上がりのしらかば茶屋のとりめし';
+
+const [shareImage, packImage, shopImage] = await Promise.all([
+  getImage({ src: heroPhoto, width: 1200, height: 630, fit: 'cover', format: 'jpeg' }),
+  getImage({ src: productPhoto, width: 800, format: 'webp' }),
+  getImage({ src: storePhoto, width: 960, format: 'webp' }),
+]);
+
+const shareImageUrl = new URL(shareImage.src, canonical).href;
+const websiteId = new URL('#website', canonical).href;
+const pageId = new URL('#webpage', canonical).href;
+const restaurantId = new URL('#restaurant', canonical).href;
+const productId = new URL('#product', canonical).href;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: `${storeName} とりめしのお取り寄せ`,
+      url: canonical.href,
+      inLanguage: 'ja',
+      publisher: { '@id': restaurantId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': pageId,
+      url: canonical.href,
+      name: title,
+      description,
+      inLanguage: 'ja',
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': productId },
+    },
+    {
+      '@type': 'Restaurant',
+      '@id': restaurantId,
+      name: storeName,
+      url: officialSiteUrl,
+      image: new URL(shopImage.src, canonical).href,
+      telephone: `+81${phone.slice(1).replaceAll('-', '')}`,
+      address: {
+        '@type': 'PostalAddress',
+        postalCode,
+        addressRegion,
+        addressLocality,
+        streetAddress,
+        addressCountry: 'JP',
+      },
+      sameAs: [instagramUrl, lineUrl],
+    },
+    {
+      '@type': 'Product',
+      '@id': productId,
+      name: 'しらかば茶屋のとりめし真空パック',
+      description: `美唄名物のとりめしを冷凍・冷蔵の真空パックで全国へ発送します。内容量は各${packWeight}です。`,
+      image: new URL(packImage.src, canonical).href,
+      brand: { '@type': 'Brand', name: storeName },
+      url: new URL('#price', canonical).href,
+      offers: {
+        '@type': 'Offer',
+        price: packPrice,
+        priceCurrency: 'JPY',
+        url: orderUrl,
+        seller: { '@id': restaurantId },
+      },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -24,8 +102,26 @@ const packPrice = 500;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FAF6F0" />
-    <meta name="description" content="北海道美唄のしらかば茶屋から、創業以来の味を全国へ。美唄名物とりめしの真空パックを冷凍・冷蔵ともに200g・500円（税込）でお届けします。" />
-    <title>美唄名物 とりめしのお取り寄せ | しらかば茶屋</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={storeName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <link rel="icon" type="image/webp" href={logo.src} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -129,7 +225,7 @@ const packPrice = 500;
           <h2 id="store-title">しらかば茶屋</h2>
           <dl>
             <dt>住所</dt>
-            <dd>〒079-0261<br />北海道美唄市茶志内町1030-19</dd>
+            <dd>〒{postalCode}<br />{addressRegion}{addressLocality}{streetAddress}</dd>
             <dt>電話番号</dt>
             <dd><a class="phone" href={`tel:${phone}`}>{phone}</a></dd>
             <dt>営業時間</dt>
