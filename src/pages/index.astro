@@ -1,16 +1,179 @@
 ---
+import { Image } from 'astro:assets';
+import { siInstagram, siLine } from 'simple-icons';
+import logo from '../assets/shirakaba-logo.webp';
+import heroPhoto from '../assets/line_oa_chat_261222_110609.jpg';
+import storyPhoto from '../assets/line_oa_chat_261222_110607.jpg';
+import productPhoto from '../assets/line_oa_chat_261222_110603.jpg';
+import storePhoto from '../assets/line_oa_chat_261222_110605.jpg';
+import '../styles/tori-meshi.css';
+
+const orderUrl = 'https://form.run/@youtaizuobo--TeybuJWJXu0WQHuCeo0x';
+const officialSiteUrl = 'https://www.shirakaba-cyaya.com/';
+const websiteIconPath = 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18Zm-9 9h18M12 3c2.2 2.5 3.3 5.5 3.3 9s-1.1 6.5-3.3 9c-2.2-2.5-3.3-5.5-3.3-9S9.8 5.5 12 3Z';
+const phone = '0126-65-2768';
+const lineUrl = 'https://page.line.me/707vrhav';
+const instagramUrl = 'https://www.instagram.com/drivein_shirakabacyaya';
+const packWeight = '200g';
+const packPrice = 500;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FAF6F0" />
+    <meta name="description" content="北海道美唄のしらかば茶屋から、創業以来の味を全国へ。美唄名物とりめしの真空パックを冷凍・冷蔵ともに200g・500円（税込）でお届けします。" />
+    <title>美唄名物 とりめしのお取り寄せ | しらかば茶屋</title>
+    <link rel="icon" type="image/webp" href={logo.src} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#story">本文へ移動</a>
+    <header class="site-header" data-site-header>
+      <div class="header-inner">
+        <a class="brand" href="#top">
+          <Image src={logo} width={172} densities={[1, 2]} alt="和風ドライブイン しらかば茶屋" loading="eager" />
+        </a>
+        <nav aria-label="ページ内メニュー">
+          <a class="header-link" href="#story">とりめしの魅力</a>
+          <a class="header-link" href="#store">店舗情報</a>
+          <a class="button button--header" href="#price">価格・注文を見る</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title" data-hero>
+        <div class="hero-image" data-hero-image>
+          <Image src={heroPhoto} widths={[480, 720, 960, 1280, 1567]} sizes="100vw" format="webp" alt="箸ですくった、炊き上がりのとりめし" priority />
+        </div>
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            <span class="hero-origin" data-hero-motion>北海道・美唄名物</span>
+            <span class="hero-title" data-hero-motion>とりめし</span>
+          </h1>
+          <p class="hero-subtitle" data-hero-motion>しらかば茶屋の味を、ご自宅で。</p>
+        </div>
+        <a class="hero-story-link" href="#story">とりめしの魅力<span class="hero-guide" aria-hidden="true"></span></a>
+      </section>
+
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="story-content section-shell">
+          <div class="story-copy" data-reveal>
+            <p class="eyebrow">とりめしの魅力</p>
+            <h2 id="story-title">鶏の旨みと、<br />玉ねぎの甘み。<br />お米の一粒一粒に。</h2>
+          </div>
+          <div class="story-image" data-reveal>
+            <Image src={storyPhoto} widths={[420, 640, 960, 1200]} sizes="(max-width: 720px) 88vw, (max-width: 1244px) 52vw, 630px" format="webp" alt="親鳥と玉ねぎの特製スープで炊き上げたとりめし" />
+          </div>
+          <div class="story-text" data-reveal>
+            <p>親鳥のガラと玉ねぎを<span class="emphasis">9〜10時間</span>じっくり煮込んだ特製スープに、醤油で味付け。お米に鶏の旨みと玉ねぎの甘みがしみ込み、ひと口ごとに豊かな風味が広がります。</p>
+            <p>明治時代から美唄に伝わる郷土料理、とりめし。しらかば茶屋では、創業から55年、親子三代でこの味を受け継いできました。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="purchase section-shell">
+        <section class="product-section" id="price" aria-labelledby="product-title">
+          <div class="product-layout">
+            <div class="product-image">
+              <Image src={productPhoto} widths={[400, 600, 800, 1080]} sizes="(max-width: 720px) 78vw, (max-width: 1180px) 40vw, 470px" format="webp" alt="しらかば茶屋のとりめし真空パックの実物" />
+            </div>
+            <div class="product-info">
+              <p class="eyebrow">しらかば茶屋のお取り寄せ</p>
+              <h2 id="product-title">とりめし真空パック</h2>
+              <ul class="product-types" aria-label="保存タイプ">
+                <li>冷凍</li>
+                <li>冷蔵</li>
+              </ul>
+              <p class="price"><span class="price-quantity">各1パック<br /><strong>{packWeight}</strong></span><span class="price-value">{packPrice}<span class="price-yen">円</span></span><span class="tax">（税込）</span></p>
+              <ul class="fees">
+                <li>全国発送に対応しています。発送には別途送料がかかります。</li>
+                <li>クレジット決済の場合は、別途200円の決済手数料がかかります。</li>
+              </ul>
+              <p class="product-description">お店の味をご自宅でも楽しんでいただけるよう、真空パックにしました。ご自宅の食卓に、贈りものにもどうぞ。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="order" aria-labelledby="order-title">
+          <h2 id="order-title">全国発送のご注文</h2>
+          <div class="order-guidance">
+            <h3>ご注文の前にご確認ください</h3>
+            <ol>
+              <li>お振り込みの場合は、ご入金を確認してから発送します。ご予約の状況によっては、発送まで最長で2週間ほどかかる場合があります。</li>
+              <li>発送までに数日かかるため、日程に余裕を持ってお申し込みください。</li>
+              <li>天候や交通事情により、お届け日が前後する場合があります。</li>
+              <li>ご不明な点は、お電話（<a href={`tel:${phone}`}>{phone}</a>）でお問い合わせください。</li>
+            </ol>
+          </div>
+          <a class="button button--order" href={orderUrl} aria-describedby="order-note">とりめしを注文する</a>
+          <p id="order-note">外部の注文フォームへ移動します</p>
+        </section>
+      </div>
+
+      <div class="store-link">
+        <a class="button button--outline" href="#store">店舗情報を見る</a>
+      </div>
+
+      <section class="store section-shell" id="store" aria-labelledby="store-title">
+        <div class="store-image" data-reveal>
+          <Image src={storePhoto} widths={[420, 640, 960]} sizes="(max-width: 720px) 90vw, (max-width: 1180px) 40vw, 460px" format="webp" alt="赤いのれんが掛かる、北海道美唄のしらかば茶屋の店頭" />
+        </div>
+        <div class="store-info">
+          <p class="eyebrow">店舗情報</p>
+          <h2 id="store-title">しらかば茶屋</h2>
+          <dl>
+            <dt>住所</dt>
+            <dd>〒079-0261<br />北海道美唄市茶志内町1030-19</dd>
+            <dt>電話番号</dt>
+            <dd><a class="phone" href={`tel:${phone}`}>{phone}</a></dd>
+            <dt>営業時間</dt>
+            <dd>11:00〜18:00（ラストオーダー17:30）<br />お弁当の販売のみ10:00から</dd>
+            <dt>定休日</dt>
+            <dd>第1・第3・第5火曜日<br /><span class="store-note">大型連休・年末年始や、火曜日が祝日の場合は変動することがあります。</span></dd>
+            <dt>アクセス</dt>
+            <dd>JR美唄駅から車で10分<br />JR茶志内駅から徒歩30分<br />駐車場 30台</dd>
+            <dt>運営会社</dt>
+            <dd>有限会社丸光さえき</dd>
+          </dl>
+          <nav class="store-links" aria-label="しらかば茶屋の公式サイト・SNS">
+            <a class="contact-button" href={officialSiteUrl}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={websiteIconPath} fill="none" stroke="currentColor" stroke-width="2" /></svg>
+              店舗公式サイト
+            </a>
+            <a class="contact-button" href={lineUrl}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={siLine.path} fill="currentColor" /></svg>
+              LINE
+            </a>
+            <a class="contact-button" href={instagramUrl}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={siInstagram.path} fill="currentColor" /></svg>
+              Instagram
+            </a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-inner">
+        <a class="brand" href="#top"><Image src={logo} width={156} densities={[1, 2]} alt="しらかば茶屋・ページの先頭へ" /></a>
+        <div class="footer-links">
+          <a class="contact-button contact-button--footer" href={officialSiteUrl}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={websiteIconPath} fill="none" stroke="currentColor" stroke-width="2" /></svg>
+            店舗公式サイト
+          </a>
+          <small>© しらかば茶屋</small>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/tori-meshi';
+    </script>
+  </body>
 </html>
